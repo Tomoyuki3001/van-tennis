@@ -3,8 +3,6 @@ import ContactPage from "../components/ContactPage";
 import Ball from "../assets/gear/ball.png";
 import Racket from "../assets/gear/racket.jpg";
 import Shoes from "../assets/gear/shoes.png";
-import Wear from "../assets/gear/wear.jpg";
-import Towel from "../assets/gear/towel.jpg";
 import Rackets from "../assets/gear/rackets.jpg";
 import String from "../assets/gear/string.jpg";
 import RR from "../assets/gear/rr.jpg";

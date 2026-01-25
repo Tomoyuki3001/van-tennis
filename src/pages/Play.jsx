@@ -11,22 +11,6 @@ import Youtube from "../assets/play/youtube.png";
 import Coach from "../assets/play/coach.jpg";
 import VTA from "../assets/play/VTA.jpg";
 
-const CourtCard = ({ image, name, type }) => (
-  <div className="card group overflow-hidden">
-    <div className="aspect-[4/3] overflow-hidden">
-      <img
-        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        src={image}
-        alt={name}
-      />
-    </div>
-    <div className="p-5">
-      <span className="tag text-xs mb-2">{type}</span>
-      <h4 className="font-heading font-bold text-lg text-white">{name}</h4>
-    </div>
-  </div>
-);
-
 const Play = () => {
   const outdoorCourts = [
     { image: Stanley, name: "Stanley Park", type: "Outdoor" },

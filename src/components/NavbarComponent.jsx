@@ -3,7 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import Logo from "../assets/logo.png";
 
 const NavbarComponent = () => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 769);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
@@ -17,7 +16,6 @@ const NavbarComponent = () => {
 
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth < 769);
       if (window.innerWidth >= 769) {
         setIsMenuOpen(false);
       }

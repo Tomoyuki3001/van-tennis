@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import ContactPage from "../components/ContactPage";
 import Ao from "../assets/watch/ao.jpg";
 import Rg from "../assets/watch/rg.jpg";
@@ -15,17 +15,6 @@ import SimpleImageSlider from "react-simple-image-slider";
 import useResizeObserver from "use-resize-observer";
 
 const Watch = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    function handleResize() {
-      setIsMobile(window.innerWidth <= 768);
-    }
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   const images = [van4, van2, van3, van1];
   const { ref, width = 1, height = 1 } = useResizeObserver();
 

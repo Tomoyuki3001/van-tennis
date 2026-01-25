@@ -6,8 +6,6 @@ import Game from "../assets/home/game.jpg";
 import Shop from "../assets/home/shopping.jpg";
 import Profile from "../assets/home/profile.jpg";
 import { ReactTyped } from "react-typed";
-import Facebook from "../assets/home/facebook.png";
-import LinkedIn from "../assets/home/linkedin.png";
 import About from "../assets/home/about.jpg";
 
 const Home = () => {
