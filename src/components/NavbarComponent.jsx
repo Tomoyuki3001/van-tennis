@@ -116,10 +116,10 @@ const NavbarComponent = () => {
 
       <div
         className={`md:hidden absolute top-full left-0 right-0 bg-dark/98 backdrop-blur-md border-b border-white/5 transition-all duration-300 overflow-hidden ${
-          isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          isMenuOpen ? "max-h-96" : "max-h-0"
         }`}
       >
-        <div className="container-custom py-4">
+        <div className="container-custom py-4 bg-black">
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <Link

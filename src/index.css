@@ -147,10 +147,3 @@
     @apply bg-gradient-to-r from-lime-400 to-lime-300 bg-clip-text text-transparent;
   }
 }
-
-/* Hide Google Map on mobile */
-@media only screen and (max-width: 768px) {
-  .google-map {
-    display: none;
-  }
-}
