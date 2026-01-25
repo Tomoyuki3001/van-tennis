@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import Logo from "../assets/about/logo-black.png";
 import Profile from "../assets/home/profile.jpg";
 import Health from "../assets/about/health.png";
@@ -7,110 +8,123 @@ import ContactPage from "../components/ContactPage";
 
 const About = () => {
   return (
-    <div>
-      <div className="text-white font-bold bg-aboutTop bg-cover bg-center py-40">
-        <h1 className="lg:text-[7rem] font-bold m-0 text-center">ABOUT VTG</h1>
-      </div>
-      <div className="pl-3 pr-3 lg:pl-40 lg:pr-40">
-        <div className="flex flex-col items-center mt-20 mb-20 lg:mt-40 lg:mb-40 lg:pl-40 lg:pr-40">
-          <h2 className="text-[3rem] font-bold">What is VTG?</h2>
-          <img className="w-[15rem] lg:w-[25rem] my-20" src={Logo} alt="" />
-          <p className="text-center lg:pl-20 lg:pr-20 text-lg lg:text-xl lg:leading-relaxed">
-            VTG (Vancouver Tennis Guide) is a website designed for anyone who is
-            interested in playing tennis in Vancouver, whether you are a
-            beginner or you want to improve your tennis skills.
-          </p>
-          <p className="text-center lg:pl-20 lg:pr-20 text-lg lg:text-xl lg:leading-relaxed">
-            This platform provides information on tennis games that are held in
-            Vancouver, and my advice on how to choose proper gear for your game
-            and improve your tennis skills.
-          </p>
+    <div className="bg-dark">
+      <section className="relative bg-aboutTop bg-cover bg-center min-h-[60vh] flex items-center">
+        <div className="absolute inset-0 bg-gradient-to-r from-dark-50 via-dark/40 to-dark/30" />
+        <div className="container-custom relative z-10 pt-20">
+          <div className="max-w-2xl">
+            <h1 className="text-6xl md:text-7xl lg:text-8xl font-display text-white uppercase tracking-tight">
+              About<br />
+              <span className="text-lime-400">VTG</span>
+            </h1>
+          </div>
         </div>
-        <div className="my-10">
-          <h2 className="text-[3rem] font-bold text-center my-20">About me</h2>
-          <div className="lg:flex">
-            <div className="lg:w-1/2 flex flex-col items-center">
+      </section>
+
+      <section className="section bg-light-50">
+        <div className="container-custom">
+          <div className="max-w-4xl mx-auto text-center">
+            <span className="tag-dark mb-6">Our Mission</span>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-dark uppercase tracking-tight mb-8">
+              What is VTG?
+            </h2>
+            <div className="mb-10">
               <img
-                className="w-[15rem] lg:w-[22rem] rounded p-1 border"
-                src={Profile}
-                alt=""
+                className="w-48 md:w-56 mx-auto"
+                src={Logo}
+                alt="Vancouver Tennis Guide Logo"
               />
-              <h2 className="mt-10">Tomoyuki Fujii</h2>
-              <p>Junior Full-Stack Developer</p>
-              <a
-                href="https://drive.google.com/file/d/11HwW_kkF2MdIkEIDbqYOMA3v_ljCx_SV/view?usp=sharing"
-                target="_blank"
-                rel="noreferrer"
-                className="no-underline hover:text-white hover:bg-[#0f375d] border-2 border-[#0A58CA] hover:border-[#0f375d] py-4 px-8 mt-3 mb-5 lg:mb-0"
-              >
-                RESUME
-              </a>
             </div>
-            <div className="lg:w-1/2 text-center lg:px-10">
-              <p className="m-0 text-lg lg:text-xl lg:leading-relaxed">
-                I started playing tennis when I was 15 years old. After
-                graduating from university, I worked at tennis companies such as{" "}
-                <span>
-                  <a
-                    href="https://dunlopsports.com/tennis/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="no-underline"
-                  >
-                    DUNLOP
-                  </a>
-                </span>{" "}
-                and{" "}
-                <span>
-                  <a
-                    href="https://www.babolat.ca"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="no-underline"
-                  >
-                    BabolaT
-                  </a>
-                </span>
-                . I am currently studying computer programming in Vancouver and
-                looking for a job to become a web developer.
+            <div className="space-y-6 text-lg text-dark/70 leading-relaxed max-w-2xl mx-auto">
+              <p>
+                VTG (Vancouver Tennis Guide) is designed for anyone interested in playing tennis in Vancouver, whether you're a beginner or looking to improve.
               </p>
-              <br />
-              <p className="text-lg lg:text-xl lg:leading-relaxed">
-                Vancouver Tennis Guide is a project that I have created using my
-                skills in programming and my passion for tennis. I hope you
-                would find the information and advice shared on this website
-                helpful, particularly for those who are new to tennis.
+              <p>
+                We provide information on courts, gear advice, and help you connect with the tennis community.
               </p>
             </div>
           </div>
         </div>
-        <div className="my-20 lg:my-40">
-          <h3 className="text-center font-bold text-[2rem]">
-            I think tennis is a key for...
-          </h3>
-          <div className="my-20 grid lg:grid-rows-1 grid-rows-2 grid-flow-col">
-            <div className="flex flex-col items-center text-center">
-              <img className="w-[5rem] lg:w-[7rem]" src={Health} alt="" />
-              <h2 className="my-10">Health</h2>
-              <p className="text-lg lg:text-xl lg:leading-relaxed lg:pl-20 lg:pr-20">
-                Creating opportunities to exercise through tennis and other
-                sports can keep your good physical and mental health. Tennis is
-                a great opportunity to try other racquet sports as well.
+      </section>
+
+      <section className="section bg-dark">
+        <div className="container-custom">
+          <div className="max-w-5xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div className="relative">
+                <div className="w-3/4 rounded-3xl overflow-hidden relative">
+                  <img
+                    className="w-full h-full object-cover"
+                    src={Profile}
+                    alt="Tomoyuki Fujii"
+                  />
+                </div>
+              </div>
+              <div>
+                <span className="tag mb-6">Creator</span>
+                <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-white uppercase tracking-tight mb-4">
+                  About<br />
+                  <span className="text-lime-400">Me</span>
+                </h2>
+                <div className="flex items-center gap-3 mb-6">
+                  <h3 className="text-xl font-heading font-bold text-white">Tomoyuki Fujii</h3>
+                  <span className="text-white/40">—</span>
+                  <span className="text-lime-400 font-medium">Software Developer</span>
+                </div>
+
+                <div className="space-y-4 text-white/60 leading-relaxed">
+                  <p>
+                    I started playing tennis at 15. After university, I worked at{" "}
+                    <a href="https://dunlopsports.com/tennis/" target="_blank" rel="noreferrer" className="text-lime-400 hover:underline">
+                      DUNLOP
+                    </a>{" "}
+                    and{" "}
+                    <a href="https://www.babolat.ca" target="_blank" rel="noreferrer" className="text-lime-400 hover:underline">
+                      Babolat
+                    </a>. Now I'm studying programming in Vancouver.
+                  </p>
+                  <p>
+                    VTG combines my coding skills and tennis passion. I hope it helps you!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-dark-50">
+        <div className="container-custom">
+          <div className="text-center mb-12">
+            <span className="tag mb-6">Benefits</span>
+            <h2 className="text-4xl md:text-5xl font-display text-white uppercase tracking-tight">
+              Tennis is a Key for...
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div className="card p-8 text-center">
+              <div className="w-20 h-20 bg-lime-400/10 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-lime-400/20">
+                <img className="w-12 h-12 invert" src={Health} alt="Health icon" />
+              </div>
+              <h3 className="text-2xl font-heading font-bold text-dark mb-4">Health</h3>
+              <p className="text-dark/60 leading-relaxed">
+                Exercise through tennis keeps you physically and mentally healthy. It's a great gateway to other racquet sports too.
               </p>
             </div>
-            <div className="flex flex-col items-center text-center mt-10 lg:mt-0">
-              <img className="w-[5rem] lg:w-[7rem]" src={Group} alt="" />
-              <h2 className="my-10">Social</h2>
-              <p className="text-lg lg:text-xl lg:leading-relaxed lg:pl-20 lg:pr-20">
-                Tennis can not be played without a partner. You can enjoy
-                playing tennis with someone close to you, or you could try to
-                meet new people through tennis. Sports is like a language that
-                connects people.
+            <div className="card p-8 text-center">
+              <div className="w-20 h-20 bg-lime-400/10 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-lime-400/20">
+                <img className="w-12 h-12 invert" src={Group} alt="Social icon" />
+              </div>
+              <h3 className="text-2xl font-heading font-bold text-dark mb-4">Social</h3>
+              <p className="text-dark/60 leading-relaxed">
+                Tennis requires a partner. Meet new people and build connections through the sport. Sports is a universal language.
               </p>
             </div>
           </div>
         </div>
-      </div>
+      </section>
+
       <ContactPage />
     </div>
   );

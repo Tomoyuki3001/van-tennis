@@ -12,215 +12,174 @@ import K8 from "../assets/gear/k8.jpg";
 import Tad from "../assets/gear/tad.png";
 
 const Gear = () => {
+  const essentialGear = [
+    {
+      image: Ball,
+      name: "Tennis Balls",
+      description: "Practice balls are sufficient. Replace old balls to prevent injuries.",
+    },
+    {
+      image: Racket,
+      name: "Rackets",
+      description: "Choose the right weight and head size to improve faster.",
+    },
+    {
+      image: Shoes,
+      name: "Tennis Shoes",
+      description: "Designed for side-to-side movement. Essential for proper footwork.",
+    },
+  ];
+
+  const shops = [
+    { image: RR, name: "Rackets & Runners", address: "3880 Oak St, Vancouver", link: "https://racketsandrunners.ca/" },
+    { image: K8, name: "K8 Strings", address: "2800 East 1st Ave, Vancouver", link: "https://k8strings.com/" },
+    { image: Tad, name: "Tad's Sporting Goods", address: "8570 Granville St, Vancouver", link: "https://tadssportinggoods.ca/" },
+  ];
+
   return (
-    <div>
-      <div className="text-white font-bold bg-gearHeader bg-cover bg-center py-40">
-        <h1 className="lg:text-[8rem] font-bold m-0 text-center">GEAR</h1>
-      </div>
-      <div className="pl-3 pr-3 lg:pl-40 lg:pr-40 flex flex-col items-center text-center mt-20 mb-20 lg:mt-40 lg:mb-40">
-        <h2 className="text-[3rem] font-bold">What you need to play?</h2>
-        <p className="lg:pl-40 lg:pr-40 my-20 text-lg lg:text-xl lg:leading-relaxed">
-          You will need a racket and other equipment. Here is a summary of what
-          you need to pay attention to and prepare to play tennis.
-        </p>
-        <div className="grid lg:grid-rows-1 grid-rows-3 grid-flow-col gap-6">
-          <div className="mb-10">
-            <div className="flex flex-col items-center">
-              <img
-                className="w-[12rem] lg:w-[13rem] h-[20rem]"
-                src={Ball}
-                alt=""
-              />
-            </div>
-            <h4 className="mt-5">Balls</h4>
-            <p className="text-lg lg:text-xl lg:leading-relaxed">
-              Balls are indispensable for playing tennis. There are practice
-              balls and match balls. A practice ball is sufficient and less
-              expensive than a match ball. You can use it several times, but
-              when it gets old, you should buy a new ball. If you keep using old
-              balls it can lead to injury.
-            </p>
-          </div>
-          <div className="mb-10">
-            <div className="flex flex-col items-center">
-              <img className="w-[8rem] h-[20rem]" src={Racket} alt="" />
-            </div>
-            <h4 className="mt-5">Rackets</h4>
-            <p className="text-lg lg:text-xl lg:leading-relaxed">
-              This is another essential piece of equipment for playing tennis.
-              Using a racket with the right weight and head size for you will
-              help prevent injuries and speed up your improvement. Please check
-              below to learn more about how to choose a racket.
-            </p>
-          </div>
-          <div className="mb-10">
-            <div className="flex flex-col items-center">
-              <img className="w-[25rem] h-[20rem]" src={Shoes} alt="" />
-            </div>
-            <h4 className="mt-5">Shoes</h4>
-            <p className="text-lg lg:text-xl lg:leading-relaxed">
-              I don't recommend wearing sneakers or other casual shoes while
-              playing tennis because you need to move side-to-side and those
-              types of shoes are not designed for the movements. So, you might
-              not play tennis comfortably, if you don't wear tennis shoes.
-            </p>
+    <div className="bg-dark">
+      <section className="relative bg-gearHeader bg-cover bg-center min-h-[60vh] flex items-center">
+        <div className="absolute inset-0 bg-gradient-to-r from-dark-50 via-dark/40 to-dark/30" />
+        <div className="container-custom relative z-10 pt-20">
+          <div className="max-w-2xl">
+            <h1 className="text-6xl md:text-7xl lg:text-8xl font-display text-white uppercase tracking-tight">
+              Tennis<br />
+              <span className="text-lime-400">Gear</span>
+            </h1>
           </div>
         </div>
-        <div>
-          <p className="lg:pl-40 lg:pr-40 my-20 text-lg lg:text-xl lg:leading-relaxed">
-            There are other pieces of equipment you might need to play tennis.
-            These items will help you play more comfortably.
-          </p>
-          <div className="grid lg:grid-rows-1 grid-rows-2 grid-flow-col lg:px-20">
-            <div className="mb-10">
-              <div className="flex flex-col items-center">
-                <img
-                  className="w-[20rem] h-[20rem] rounded-sm"
-                  src={Wear}
-                  alt=""
-                />
+      </section>
+
+      <section className="section bg-light-50">
+        <div className="container-custom">
+          <div className="text-center mb-16">
+            <span className="tag-dark mb-6">Must Have</span>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-dark uppercase tracking-tight">
+              What You Need
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {essentialGear.map((gear) => (
+              <div key={gear.name} className="card-light p-6 h-full flex flex-col">
+                <div className="h-48 flex items-center justify-center mb-4 bg-light-400 rounded-2xl p-4">
+                  <img className="max-w-full max-h-full object-contain" src={gear.image} alt={gear.name} />
+                </div>
+                <div className="flex items-center gap-2 mb-2">
+                  <h4 className="font-heading font-bold text-lg text-dark">{gear.name}</h4>
+                  <span className="inline-flex items-center px-2 py-0.5 bg-lime-400 text-dark text-xs font-semibold rounded-full">
+                    Essential
+                  </span>
+                </div>
+                <p className="text-dark/60 text-sm leading-relaxed">{gear.description}</p>
               </div>
-              <h4 className="mt-5">Clothes</h4>
-              <p className="lg:pl-20 lg:pr-20 text-lg lg:text-xl lg:leading-relaxed">
-                Wear tennis clothes or other sportswear suitable for exercise.
-                Also, after playing, you may get cold, so an extra jacket or
-                similar one will be helpful.
-              </p>
-            </div>
-            <div className="mb-0 lg:mb-10">
-              <div className="flex flex-col items-center">
-                <img
-                  className="w-[20rem] h-[20rem] rounded-sm"
-                  src={Towel}
-                  alt=""
-                />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-dark">
+        <div className="container-custom">
+          <div className="text-center mb-12">
+            <span className="tag mb-6">Expert Tips</span>
+            <h2 className="text-4xl md:text-5xl font-display text-white uppercase tracking-tight">
+              Selecting Rackets<br />
+              <span className="text-lime-400">& Strings</span>
+            </h2>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <div className="card overflow-hidden">
+              <div className="aspect-video overflow-hidden">
+                <img className="w-full h-full object-cover" src={Rackets} alt="Tennis rackets" />
               </div>
-              <h4 className="mt-5">Other equipments</h4>
-              <p className="lg:pl-20 lg:pr-20 text-lg lg:text-xl lg:leading-relaxed">
-                Bring any other items needed for exercise, such as a water
-                bottle and a towel. Hydration is especially important, so
-                bringing a large water bottle is always good.
-              </p>
+              <div className="p-6">
+                <h3 className="text-xl font-heading font-bold text-dark mb-4">
+                  Racket Weight & Head Size
+                </h3>
+                <ul className="space-y-3 text-dark/60 text-sm">
+                  <li className="flex items-start gap-2">
+                    <svg className="w-5 h-5 text-lime-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    Beginners: around <span className="text-dark font-medium">280g</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <svg className="w-5 h-5 text-lime-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    Head size: <span className="text-dark font-medium">100-110 inches</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="card overflow-hidden">
+              <div className="aspect-video overflow-hidden">
+                <img className="w-full h-full object-cover" src={String} alt="Tennis strings" />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-heading font-bold text-dark mb-4">
+                  String Type & Tension
+                </h3>
+                <ul className="space-y-3 text-dark/60 text-sm">
+                  <li className="flex items-start gap-2">
+                    <svg className="w-5 h-5 text-lime-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span className="text-dark font-medium">Multifilament</span> for beginners
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <svg className="w-5 h-5 text-lime-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    Tension: <span className="text-dark font-medium">45 lbs or less</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div className="bg-[#0f375d] text-white flex flex-col items-center text-center pl-3 pr-3 lg:pl-40 lg:pr-40 py-20">
-        <h3>How to select rackets and strings?</h3>
-        <p className="text-center lg:px-40 lg:mt-20 lb:mb-20 mt-10 mb-0 text-lg lg:text-xl lg:leading-relaxed">
-          Incorrect racket weight and string tension can lead to unexpected
-          injuries and make tennis less enjoyable. Here is a summary of points
-          to keep in your mind.
-        </p>
-        <div>
-          <div className="lg:flex my-20">
-            <div className="lg:w-1/2 flex flex-col items-center">
-              <img className="w-[40rem] rounded-sm" src={Rackets} alt="" />
-            </div>
-            <div className="lg:w-1/2">
-              <h3 className="mt-10 mb-10 lg:mt-0">Racket weight/head size</h3>
-              <p className="lg:pl-20 lg:pr-20 text-center text-lg lg:text-xl lg:leading-relaxed">
-                If you’re new to tennis, around 280g is recommended. If you
-                don’t play any other sports and have never used a racket before,
-                start with less than 280g. It's also safe to say that the head
-                size should be at least 100 inches. It does not have to be too
-                big, so try to choose 100 to 110 inches as a standard. Using a
-                racket with a weight that is not particularly suitable for you
-                will reduce the quality of your play and may even cause elbow
-                and arm pain.
-              </p>
-            </div>
+      </section>
+
+      <section className="section bg-dark-50">
+        <div className="container-custom">
+          <div className="text-center mb-12">
+            <span className="tag mb-6">Local Shops</span>
+            <h2 className="text-4xl md:text-5xl font-display text-white uppercase tracking-tight">
+              Tennis Shops in<br />
+              <span className="text-lime-400">Vancouver</span>
+            </h2>
           </div>
-          <div className="lg:flex">
-            <div className="lg:w-1/2 flex flex-col items-center">
-              <img className="w-[40rem] rounded-sm" src={String} alt="" />
-            </div>
-            <div className="lg:w-1/2">
-              <h3 className="mt-10 mb-10 lg:mt-0">String type/tension</h3>
-              <p className="lg:pl-20 lg:pr-20 text-center text-lg lg:text-xl lg:leading-relaxed">
-                For beginner level players, multifilament strings are one of my
-                suggestions because that makes the ball fly better. Polyester
-                strings are usually for intermediate or advanced level players.
-                Using polyester string when you are not used to it can be a
-                potential of causing elbow and arm pain. Also, I recommend a
-                tension of 45 pounds or less. If the tension is too high, the
-                ball will not fly as far, so let's start with 45 pounds.
-              </p>
-            </div>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {shops.map((shop) => (
+              <a key={shop.name} href={shop.link} target="_blank" rel="noreferrer" className="card group overflow-hidden block">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    src={shop.image}
+                    alt={shop.name}
+                  />
+                </div>
+                <div className="p-5">
+                  <h4 className="font-heading font-bold text-lg text-dark mb-1 group-hover:text-lime-400 transition-colors">
+                    {shop.name}
+                  </h4>
+                  <p className="text-dark/60 text-sm flex items-start gap-1">
+                    <svg className="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    {shop.address}
+                  </p>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
-      </div>
-      <div className="flex flex-col items-center mt-20 mb-20 lg:mt-40 lg:mb-40 text-center pl-3 pr-3 lg:pl-40 lg:pr-40">
-        <h2 className="text-[3rem] font-bold">Tennis shops in Vancouver</h2>
-        <p className="text-center lg:px-40 my-10 text-lg lg:text-xl lg:leading-relaxed">
-          Here is a list of tennis stores I have been in Vancouver. When you
-          have a problem about gear, the best thing to do is to ask an expert.
-          It’s safer to consult with an expert than to make a mistake by buying
-          something easily on the Internet (e.g. Facebook Marketplace).
-        </p>
-        <div className="lg:my-20 grid lg:grid-rows-1 grid-rows-3 grid-flow-col gap-4">
-          <div className="flex flex-col items-center text-center">
-            <img
-              className="w-full lg:w-[30rem] lg:h-[20rem] rounded-sm"
-              src={RR}
-              alt=""
-            />
-            <h2 className="my-10">
-              <a
-                href="https://racketsandrunners.ca/"
-                target="_blank"
-                rel="noreferrer"
-                className="no-underline"
-              >
-                Rackets & Runners
-              </a>
-            </h2>
-            <p className="px-10 text-lg lg:text-xl">
-              3880 Oak St, Vancouver, BC V6H 2M5
-            </p>
-          </div>
-          <div className="flex flex-col items-center text-center">
-            <img
-              className="w-full lg:w-[30rem] lg:h-[20rem] rounded-sm"
-              src={K8}
-              alt=""
-            />
-            <h2 className="my-10">
-              <a
-                href="https://k8strings.com/"
-                target="_blank"
-                rel="noreferrer"
-                className="no-underline"
-              >
-                K8 Strings
-              </a>
-            </h2>
-            <p className="px-10 text-lg lg:text-xl">
-              Unit 228, 2800 East 1st Avenue, Vancouver, B.C V5M 4N9
-            </p>
-          </div>
-          <div className="flex flex-col items-center text-center">
-            <img
-              className="w-full lg:w-[30rem] lg:h-[20rem] rounded-sm"
-              src={Tad}
-              alt=""
-            />
-            <h2 className="my-10">
-              <a
-                href="https://tadssportinggoods.ca/"
-                target="_blank"
-                rel="noreferrer"
-                className="no-underline"
-              >
-                Tad's Sporting Goods
-              </a>
-            </h2>
-            <p className="px-10 text-lg lg:text-xl">
-              8570 Granville St, Vancouver, BC V6P 4Z7
-            </p>
-          </div>
-        </div>
-      </div>
+      </section>
+
       <ContactPage />
     </div>
   );

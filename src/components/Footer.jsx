@@ -1,71 +1,75 @@
 import React from "react";
-import Logo from "../assets/logo.png";
+import { Link } from "react-router-dom";
 import LinkedIn from "../assets/linkedin-white.png";
 import Facebook from "../assets/facebook-white.png";
 
 const Footer = () => {
+  const navLinks = [
+    { name: "Gear", path: "/gear" },
+    { name: "Play", path: "/play" },
+    { name: "About", path: "/about" },
+    { name: "Watch", path: "/watch" },
+  ];
+
+  const legalLinks = [
+    { name: "Contact", path: "/contact" },
+  ];
+
   return (
-    <div className="bg-[#0F375D] text-white pt-10 pb-15 px-4 lg:px-20 bottom-0 text-center">
-      <div className="flex justify-around">
-        <div className="w-2/5 lg:pl-20">
-          <a href="/">
-            <img className="w-64" src={Logo} alt="" />
-          </a>
-          <div className="mt-10 flex">
-            <a
-              href="https://www.linkedin.com/in/tomoyuki-fujii-376616251/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img className="w-10 mr-5" src={LinkedIn} alt="" />
-            </a>
-            <a
-              href="https://www.facebook.com/tomoyk113"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img className="w-10" src={Facebook} alt="" />
-            </a>
-          </div>
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            href="mailto:mjr01300828@gmail.com"
-            className="text-white no-underline"
-          >
-            <p className="mt-10 text-left">mjr01300828@gmail.com</p>
-          </a>
+    <footer className="bg-dark-100 border-t border-white/5">
+      <div className="px-10">
+        <div className="py-16 lg:py-20">
+          <ul className="flex items-center justify-center gap-4 p-0">
+                {navLinks.map((link) => (
+                  <li key={link.path}>
+                    <Link
+                      to={link.path}
+                      className="text-white/60 hover:text-lime-400 transition-colors"
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+                {legalLinks.map((link, index) => (
+                  <li key={index}>
+                    <a
+                      href={link.path}
+                      className="text-white/60 hover:text-lime-400 transition-colors"
+                    >
+                      {link.name}
+                    </a>
+                  </li>
+                ))}
+          </ul>
+              <div className="flex items-center justify-center gap-4 pt-6">
+                <a
+                  href="https://www.facebook.com/tomoyk113"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-lime-400 hover:border-lime-400 group transition-all"
+                  aria-label="Facebook"
+                >
+                  <img className="w-4 h-4 opacity-60 group-hover:opacity-100 group-hover:invert" src={Facebook} alt="" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/tomoyuki-fujii/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-lime-400 hover:border-lime-400 group transition-all"
+                  aria-label="LinkedIn"
+                >
+                  <img className="w-4 h-4 opacity-60 group-hover:opacity-100 group-hover:invert" src={LinkedIn} alt="" />
+                </a>
+              </div>
         </div>
-        <div className="lg:flex lg:justify-around w-3/5 text-right">
-          <p>
-            <a className="text-2xl text-white no-underline" href="/about">
-              About
-            </a>
-          </p>
-          <p>
-            <a className="text-2xl text-white no-underline" href="/play">
-              Play
-            </a>
-          </p>
-          <p>
-            <a className="text-2xl text-white no-underline" href="/watch">
-              Watch
-            </a>
-          </p>
-          <p>
-            <a className="text-2xl text-white no-underline" href="/gear">
-              Gear
-            </a>
-          </p>
-          <p>
-            <a className="text-2xl text-white no-underline" href="/contact">
-              Contact
-            </a>
+
+        <div className="border-t border-white/5 py-6">
+          <p className="text-white/40 text-sm text-center">
+            @{new Date().getFullYear()} VTG all rights reserved.
           </p>
         </div>
       </div>
-      <p className="m-0 py-10">Tomoyuki Fujii | Copyright 2024</p>
-    </div>
+    </footer>
   );
 };
 
