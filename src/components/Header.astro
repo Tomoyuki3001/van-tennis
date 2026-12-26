@@ -1,0 +1,23 @@
+---
+const links = [
+  { href: "#courts", label: "Courts" },
+  { href: "#matches", label: "Matches" },
+  { href: "#gear", label: "Gear" },
+  { href: "#people", label: "People" },
+];
+---
+
+<header
+  class="wrap flex flex-col gap-1.5 py-4.5 text-ink sm:flex-row sm:items-center sm:justify-between sm:py-6"
+>
+  <a href="/" class="font-semibold">Vancouver Tennis Guide</a>
+  <nav aria-label="Page" class="flex gap-6">
+    {
+      links.map(({ href, label }) => (
+        <a href={href} class="underline-offset-4 hover:underline">
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+</header>

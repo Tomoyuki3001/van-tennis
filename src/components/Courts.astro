@@ -1,0 +1,94 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import north from "../photos/north.jpg";
+import queen from "../photos/queen.jpg";
+import stanley from "../photos/stanley.jpg";
+import ubc from "../photos/ubc.jpg";
+
+interface Court {
+  name: string;
+  setting: "Outdoor" | "Indoor";
+  photo?: { src: ImageMetadata; alt: string };
+  /** A personal tip, shown under the name. */
+  note?: string;
+}
+
+const courts: Court[] = [
+  {
+    name: "Stanley Park",
+    setting: "Outdoor",
+    photo: {
+      src: stanley,
+      alt: "Stanley Park courts from above, with trees and the sea behind",
+    },
+  },
+  {
+    name: "Queen Elizabeth Park",
+    setting: "Outdoor",
+    photo: {
+      src: queen,
+      alt: "People playing at Queen Elizabeth Park on a clear day",
+    },
+  },
+  {
+    name: "North Vancouver Tennis Centre",
+    setting: "Indoor",
+    photo: {
+      src: north,
+      alt: "Blue and green indoor courts at North Vancouver Tennis Centre",
+    },
+  },
+  {
+    name: "UBC Tennis Centre",
+    setting: "Indoor",
+    photo: {
+      src: ubc,
+      alt: "Two people watching a match on the indoor courts at UBC",
+    },
+  },
+  {
+    // Its photo is the large one at the top of the page.
+    name: "Slocan Park",
+    setting: "Outdoor",
+    note: "The courts in the photo at the top of this page.",
+  },
+];
+
+const mapLink = (name: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} tennis courts, Vancouver BC`)}`;
+---
+
+<section id="courts">
+  <h2>Courts</h2>
+  <ul class="mt-8 grid gap-x-7 gap-y-10 sm:grid-cols-2 md:gap-y-12">
+    {
+      courts.map(({ name, setting, photo, note }) => (
+        <li class:list={{ "border-t border-line pt-6 sm:col-span-2": !photo }}>
+          {photo && (
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              width={1100}
+              widths={[380, 560, 800, 1100]}
+              sizes="(min-width: 1168px) 546px, (min-width: 640px) 48vw, calc(100vw - 3rem)"
+              class="mb-3.5 aspect-3/2 w-full rounded object-cover"
+            />
+          )}
+          <h3 class="text-xl">{name}</h3>
+          {note && <p>{note}</p>}
+          <p>
+            {setting},{" "}
+            <a
+              href={mapLink(name)}
+              class="text-link"
+              aria-label={`${name} on Google Maps`}
+            >
+              see it on the map
+            </a>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

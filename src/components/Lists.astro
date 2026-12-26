@@ -1,0 +1,77 @@
+---
+import DetailList from "./DetailList.astro";
+
+const gear = [
+  {
+    term: "Racket",
+    detail: "Around 280 g, with a head of 100 to 110 square inches.",
+  },
+  { term: "Strings", detail: "Multifilament, at 45 lb or less." },
+  { term: "Shoes", detail: "Tennis shoes, made for moving side to side." },
+  {
+    term: "Balls",
+    detail: "Practice balls are fine. Replace them when they get old.",
+  },
+];
+
+const people = [
+  {
+    term: "Tennis Vancouver!",
+    detail: "A Facebook group for finding someone to play with.",
+    href: "https://www.facebook.com/groups/126873967398281/",
+  },
+  { term: "Meetup", detail: "Tennis events at parks near you." },
+  {
+    term: "Vancouver Tennis Association",
+    detail: "A volunteer-run tennis club for the 2SLGBTQ+ community.",
+    href: "https://vtatennis.ca/",
+  },
+  {
+    term: "Tennis BC",
+    detail: "Certified coaches, if you’d like lessons.",
+    href: "https://www.tennisbc.org/coaching/tennis-professionals-association/",
+  },
+  {
+    term: "Yuki Takamura",
+    detail: "Tennis tips on Instagram.",
+    href: "https://www.instagram.com/yuki1998takamura/",
+  },
+];
+
+const shops = [
+  {
+    term: "Rackets & Runners",
+    detail: "3880 Oak St",
+    href: "https://racketsandrunners.ca/",
+  },
+  {
+    term: "K8 Strings",
+    detail: "2800 East 1st Ave",
+    href: "https://k8strings.com/",
+  },
+  {
+    term: "Tad’s Sporting Goods",
+    detail: "8570 Granville St",
+    href: "https://tadssportinggoods.ca/",
+  },
+];
+---
+
+<div
+  class="mt-18 grid gap-x-16 gap-y-16 border-t border-line pt-14 md:mt-24 md:grid-cols-2 md:pt-18"
+>
+  <div class="space-y-16">
+    <section id="gear">
+      <h2>If you’re starting out</h2>
+      <DetailList items={gear} />
+    </section>
+    <section id="shops">
+      <h2>Tennis shops</h2>
+      <DetailList items={shops} />
+    </section>
+  </div>
+  <section id="people">
+    <h2>Finding people to play with</h2>
+    <DetailList items={people} />
+  </section>
+</div>

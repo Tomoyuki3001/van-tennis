@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "redirects": [
+    { "source": "/play", "destination": "/#courts", "permanent": false },
+    { "source": "/gear", "destination": "/#gear", "permanent": false },
+    { "source": "/watch", "destination": "/#matches", "permanent": false },
+    { "source": "/about", "destination": "/", "permanent": false },
+    { "source": "/contact", "destination": "/#contact", "permanent": false }
+  ]
+}

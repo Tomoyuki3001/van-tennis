@@ -1,0 +1,63 @@
+---
+const matches = [
+  {
+    when: "July",
+    name: "Stanley Park Open",
+    where: "Stanley Park",
+    detail:
+      "Played on the park’s own courts, with events for juniors, for club players by level, and an open draw with prize money.",
+    href: "https://www.tennisbc.org/tournaments/",
+    linkText: "Find it on the Tennis BC calendar",
+  },
+  {
+    when: "Late July to early August",
+    name: "Odlum Brown VanOpen",
+    where: "Hollyburn Country Club, West Vancouver",
+    detail:
+      "The largest professional tournament in Western Canada, with men’s and women’s draws. Taylor Fritz, Jessica Pegula and Elena Rybakina have all played here.",
+    href: "https://vanopen.com/",
+    linkText: "Dates and tickets",
+  },
+  {
+    when: "Pride weekend",
+    name: "Vancouver International Pride Tournament",
+    where: "Stanley Park",
+    detail:
+      "A 2SLGBTQ+ tournament for all skill levels, run by the Vancouver Tennis Association and open to the public. The next one is July 31 to August 2, 2027.",
+    href: "https://vtatennis.ca/tournaments/vancouver-international-pride/",
+    linkText: "About the tournament",
+  },
+];
+---
+
+<section
+  id="matches"
+  class="mt-18 grid gap-x-16 gap-y-8 border-t border-line pt-14 md:mt-24 md:pt-18 lg:grid-cols-[280px_1fr]"
+>
+  <div>
+    <h2>Local matches</h2>
+    <p class="mt-3">
+      Most of the big ones are in summer. Dates move each year, so check before
+      you go.
+    </p>
+  </div>
+  <ol class="space-y-9">
+    {
+      matches.map(({ when, name, where, detail, href, linkText }) => (
+        <li class="grid gap-x-8 gap-y-1 border-line not-first:border-t not-first:pt-9 sm:grid-cols-[170px_1fr]">
+          <p class="font-medium text-ink">{when}</p>
+          <div>
+            <h3 class="text-2xl leading-tight">{name}</h3>
+            <p class="mt-1.5 text-ink">{where}</p>
+            <p class="mt-2 max-w-[34em]">{detail}</p>
+            <p class="mt-2">
+              <a href={href} class="text-link">
+                {linkText}
+              </a>
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
