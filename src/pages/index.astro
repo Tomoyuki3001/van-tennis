@@ -1,0 +1,23 @@
+---
+import Courts from "../components/Courts.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Intro from "../components/Intro.astro";
+import Lists from "../components/Lists.astro";
+import Matches from "../components/Matches.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Vancouver Tennis Guide"
+  description="Courts, gear, shops and people for anyone who wants to play tennis in Vancouver."
+>
+  <Header />
+  <main class="wrap">
+    <Intro />
+    <Courts />
+    <Matches />
+    <Lists />
+  </main>
+  <Footer />
+</Layout>

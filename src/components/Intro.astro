@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+import slocan from "../photos/slocan.jpg";
+---
+
+<Image
+  src={slocan}
+  alt="Empty tennis courts at Slocan Park under a grey sky"
+  width={1360}
+  widths={[480, 760, 1120, 1360]}
+  sizes="(min-width: 1168px) 1120px, calc(100vw - 3rem)"
+  loading="eager"
+  fetchpriority="high"
+  class="h-[clamp(280px,44vw,520px)] w-full rounded object-cover object-[50%_62%]"
+/>
+<div
+  class="grid items-start gap-6 pt-8 pb-16 md:grid-cols-[1.15fr_1fr] md:gap-16 md:pt-11 md:pb-22"
+>
+  <h1
+    class="text-[clamp(2.2rem,4.4vw,3.4rem)] leading-[1.1] tracking-[-0.025em] text-balance"
+  >
+    Places to play tennis in Vancouver
+  </h1>
+  <p class="text-lg leading-relaxed md:pt-1.5">
+    I’m Tomo. I started playing at 15, worked at DUNLOP and Babolat, and lived
+    in Vancouver for a few years. These are the courts, shops and people I’d
+    point a friend to.
+  </p>
+</div>
