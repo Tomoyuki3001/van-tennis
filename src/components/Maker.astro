@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../photos/tomoyuki.jpg";
+---
+
+<section
+  id="about"
+  class="mt-18 grid items-center gap-x-16 gap-y-7 border-t border-line pt-14 sm:grid-cols-[220px_1fr] md:mt-24 md:pt-18 lg:grid-cols-[280px_1fr]"
+>
+  <Image
+    src={portrait}
+    alt="Tomoyuki Fujii smiling beside an office window"
+    width={840}
+    widths={[280, 440, 560, 840]}
+    sizes="(min-width: 1024px) 280px, 220px"
+    class="aspect-square w-[220px] rounded object-cover filter-none lg:w-[280px]"
+  />
+  <div>
+    <h2>Tomoyuki Fujii</h2>
+    <p class="mt-1 text-ink">I made this guide.</p>
+    <p class="mt-4 max-w-[36em]">
+      I started playing tennis at 15, and after university I worked at DUNLOP
+      and Babolat. Then I moved to Vancouver, where I learned to code and became
+      a software developer. I’m now a software engineer at BizReach.
+    </p>
+    <p class="mt-4 flex flex-wrap gap-x-6 gap-y-1.5">
+      <a href="https://www.linkedin.com/in/tomoyuki-fujii" class="text-link">
+        LinkedIn
+      </a>
+      <a href="https://tomoyuki-fujii.vercel.app" class="text-link">
+        My portfolio
+      </a>
+    </p>
+  </div>
+</section>

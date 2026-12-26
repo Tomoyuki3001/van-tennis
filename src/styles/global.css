@@ -36,8 +36,10 @@ h2 {
 }
 
 /* The photos come from different places, so soften them to sit together. */
-img {
-  filter: saturate(0.72) contrast(0.96);
+@layer base {
+  img {
+    filter: saturate(0.72) contrast(0.96);
+  }
 }
 
 :focus-visible {
